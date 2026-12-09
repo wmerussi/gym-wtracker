@@ -1,0 +1,404 @@
+:root {
+  --bg: #0b0b0c;
+  --surface: #161618;
+  --surface-2: #1f1f22;
+  --border: #2a2a2e;
+  --text: #ededef;
+  --muted: #8b8b92;
+  --accent: #a3e635;
+  --accent-text: #0b0b0c;
+  --danger: #f87171;
+  --radius: 14px;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 17px; font-weight: 600; }
+h1.brand { color: var(--accent); }
+
+.app { min-height: 100dvh; }
+
+.content {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 88px + var(--keyboard, 0px));
+}
+/* Sem menu inferior: não precisa reservar espaço para ele. */
+.no-tabbar .content { padding-bottom: calc(env(safe-area-inset-bottom) + 24px + var(--keyboard, 0px)); }
+
+.screen { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.row.between { justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.col.end { align-items: flex-end; }
+.grow { flex: 1; min-width: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.stat { font-size: 18px; font-weight: 700; color: var(--accent); }
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+}
+.input:focus { outline: none; border-color: var(--accent); }
+.section-title { margin-top: 8px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.field span { font-size: 12px; color: var(--muted); }
+/* Switch com as labels dentro: o "thumb" desliza por trás da medida escolhida. */
+.unit-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 72px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  font: inherit;
+  cursor: pointer;
+}
+.unit-switch .thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  border-radius: 12px;
+  background: var(--accent);
+  transition: transform 0.18s ease;
+}
+.unit-switch[aria-checked='true'] .thumb { transform: translateX(100%); }
+.unit-switch span:not(.thumb) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+.unit-switch span.on { color: var(--accent-text); }
+
+.weight-options { gap: 16px; align-items: center; }
+/* Switch e checkboxes com a mesma altura em qualquer navegador (o iOS aplica estilos próprios em botões). */
+.unit-switch,
+.chip-toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  height: 28px;
+  min-height: 0;
+  margin: 0;
+  line-height: 1;
+}
+.chip-toggle span { height: 100%; }
+/* Checkbox "2x" no mesmo estilo do switch kg/un: trilho + pílula que acende. */
+.chip-toggle {
+  display: flex;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  font: inherit;
+  cursor: pointer;
+}
+.chip-toggle span {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.chip-toggle[aria-checked='true'] span { background: var(--accent); color: var(--accent-text); }
+.chip-toggle svg { width: 16px; height: 16px; }
+.gear {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin: -6px -6px -6px 0;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.gear.active { color: var(--accent); }
+.gear svg { width: 14px; height: 14px; }
+.gear.gear-lg { height: 44px; margin: 0 -10px 0 0; padding: 0 10px; }
+.gear.gear-lg svg { width: 24px; height: 24px; }
+.gear.gear-md { height: 32px; margin: -9px -6px -9px 0; }
+.gear.gear-md svg { width: 13px; height: 13px; }
+form.row { align-items: flex-end; }
+
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.4; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--danger); }
+.btn.block { width: 100%; min-height: 52px; }
+.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.plain {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* "Voltar": setinha desenhada (SVG) centralizada com o texto. */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -6px;
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.workout-card {
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.add-workout {
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: calc(17px * 1.4); /* mesma altura do título (h2) dos cards de treino */
+}
+.chevron { width: 20px; height: 20px; flex-shrink: 0; color: var(--muted); }
+
+
+.group { display: flex; flex-direction: column; gap: 10px; }
+/* Exercícios sem card: espaço entre um e outro, como as seções das Configurações. */
+.exercise-group + .exercise-group { margin-top: 0; }
+.exercise-head { margin-bottom: -4px; }
+
+/* Registro: [reps] × [peso Kg / Un + kg equivalente] */
+.set-row { gap: 10px; }
+.reps-input { width: 64px; flex: 0 0 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.times { color: var(--muted); font-size: 18px; }
+.weight-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: text;
+}
+.weight-box:focus-within { border-color: var(--accent); }
+.autosize { display: inline-grid; flex: 0 1 auto; min-width: 0; }
+.autosize::after {
+  content: attr(data-value);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  padding-right: 2px; /* espaço do cursor */
+}
+.weight-box input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 1ch;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.weight-suffix { color: var(--muted); white-space: nowrap; }
+.weight-conv { margin-left: auto; padding-left: 8px; color: var(--muted); opacity: 0.7; white-space: nowrap; }
+
+.actions { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+
+.exercise-list { list-style: none; gap: 8px; }
+.input-wrap { position: relative; }
+.input-wrap .input { padding-right: 44px; }
+.icon-btn.inside { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); }
+.btn.block-sm { width: 100%; font-size: 22px; font-weight: 500; }
+
+
+.list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.list li { display: flex; flex-direction: column; }
+
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  background: rgba(11, 11, 12, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button {
+  flex: 1;
+  height: 60px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabbar button.active { color: var(--accent); }
+
+.rotate-msg { display: none; }
+.landscape .rotate-msg {
+  display: flex; position: fixed; inset: 0; z-index: 100;
+  flex-direction: column; gap: 16px; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--muted); font-size: 17px;
+}
+.rotate-msg svg { width: 40px; height: 40px; }
+
+.calendar { display: flex; flex-direction: column; gap: 6px; }
+.calendar-head { margin-bottom: 14px; }
+.calendar-head .icon-btn { margin: -10px 0; }
+.calendar-title { color: var(--muted); font-size: 14px; }
+.chevron.flip { transform: rotate(180deg); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; justify-items: center; }
+.calendar-week { color: var(--muted); font-size: 12px; }
+.calendar-day {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid transparent; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.calendar-day.today { border-color: var(--accent); }
+.calendar-day.done { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+
+/* Campo de data: no iOS o valor vem centralizado e com altura própria; alinha com os outros inputs. */
+.date-input { -webkit-appearance: none; appearance: none; display: flex; align-items: center; text-align: left; }
+.date-input::-webkit-date-and-time-value { text-align: left; }
+
+/* Cabeçalho de seção com ação à direita (ex: Editar). */
+.home-head { margin: 14px 4px -4px 4px; }
+.home-head .home-title { margin: 0; }
+/* Gerenciar treinos: alça para arrastar + nome (toque edita). */
+.manage-row { gap: 0; padding: 0 !important; position: relative; background: var(--surface) !important; }
+/* Página Treinos: seções Ativos / Inativos. */
+.manage-sections { display: flex; flex-direction: column; gap: 12px; }
+.manage-section { display: flex; flex-direction: column; gap: 12px; }
+.manage-section:first-child .home-title { margin-top: 0; }
+/* Página Treinos: linha "+" no fim de Ativos e Adicionais. */
+.card-group .add-row { justify-content: center; font-size: 20px; font-weight: 500; color: var(--accent); }
+/* Treino inativo: apagado na página Treinos. */
+.manage-row.inactive h2 { opacity: 0.4; }
+/* Check redondo de "ativo" (modo Editar da página Treinos). */
+.active-check {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: 14px; padding: 0;
+  border: 1.5px solid var(--muted); border-radius: 50%; background: none; color: transparent; cursor: pointer;
+}
+.active-check svg { width: 14px; height: 14px; }
+.active-check[aria-checked='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+.manage-row .manage-name { padding-left: 0; }
+/* Arrastar não seleciona texto. */
+.manage-sections { -webkit-user-select: none; user-select: none; }
+.manage-row.dragging { z-index: 1; box-shadow: 0 8px 24px #000a; border-radius: 10px; }
+.drag-handle svg { width: 24px; height: 24px; }
+.drag-handle { align-self: stretch; display: grid; place-items: center; width: 52px; flex: none; color: var(--muted); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.manage-name { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+/* Home: títulos de seção pequenos em caixa-alta (estilo iOS). */
+.home-title {
+  margin: 14px 0 -4px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* Próximo treino em destaque. */
+.next-card { border-color: var(--accent); }
+.next-card .chevron { color: var(--accent); }
+.next-text { display: flex; flex-direction: column; gap: 2px; }
+.next-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+/* Bloco que agrupa os treinos e o "+", com uma linha fina entre eles. */
+.card-group {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+/* Altura mínima igual para treinos e "+"; nome longo quebra a linha e a linha cresce. */
+.card-group .workout-card { display: flex; min-height: 52px; padding: 10px 14px; line-height: normal; background: none; border: none; }
+.workout-card h2 { min-width: 0; overflow-wrap: anywhere; }
+.workout-card { gap: 12px; }
+.card-group .workout-card + .workout-card { border-top: 1px solid var(--border); }
+.calendar-card { padding: 14px 8px; }
+
+.back-icon { width: 18px; height: 18px; flex: none; }
