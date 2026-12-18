@@ -13,6 +13,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return
+  // Verificação de versão nova: vai direto ao servidor.
+  if (req.cache === 'no-store') return
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req)

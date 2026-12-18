@@ -5,6 +5,7 @@ import WorkoutTab from './screens/WorkoutTab'
 import HistoryScreen from './screens/HistoryScreen'
 import ExercisesScreen from './screens/ExercisesScreen'
 import { useKeepFieldInView } from './useKeepFieldInView'
+import { applyUpdate, useUpdateAvailable } from './useUpdateAvailable'
 
 const TABS = [
   { id: 'workout', label: 'Treino' },
@@ -24,10 +25,19 @@ export default function App() {
 
   useEffect(() => save(data), [data])
   useKeepFieldInView()
+  const updateAvailable = useUpdateAvailable()
 
   return (
     <div className={`app${hideTabbar ? ' no-tabbar' : ''}`}>
       <main className="content">
+        {updateAvailable && (
+          <div className="update-bar">
+            <span>Nova versão disponível</span>
+            <button className="btn primary" onClick={applyUpdate}>
+              Atualizar
+            </button>
+          </div>
+        )}
         {tab === 'workout' && (
           <WorkoutTab data={data} setData={setData} manageOpen={manageOpen} setManageOpen={setManageOpen} />
         )}

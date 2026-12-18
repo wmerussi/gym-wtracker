@@ -406,3 +406,18 @@ form.row { align-items: flex-end; }
 .calendar-card { padding: 14px 8px; }
 
 .back-icon { width: 18px; height: 18px; flex: none; }
+
+/* Aviso de versão nova. */
+.update-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.update-bar .btn { padding: 8px 14px; font-size: 14px; }
