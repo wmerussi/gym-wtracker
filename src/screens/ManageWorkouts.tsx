@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useDragReorder } from '../useDragReorder'
 import type { Data } from '../types'
 import { today, uid } from '../storage'
 import { BackIcon, CheckIcon, ChevronIcon, GripIcon } from '../icons'
@@ -22,11 +23,17 @@ export default function ManageWorkouts({ data, setData, onBack }: Props) {
       return { ...d, workouts: [...d.workouts.filter((x) => x.id !== id), { ...w, inactive: !w.inactive }] }
     })
 
-  // Arraste em andamento: qual treino e onde o dedo estava na última troca de posição.
-  const drag = useRef<{ id: string; startY: number } | null>(null)
+  // Arrastar pelos risquinhos para reordenar (só troca com vizinhos da mesma seção).
   const listRef = useRef<HTMLDivElement>(null)
-
-  const rowOf = (id: string) => listRef.current?.querySelector<HTMLElement>(`[data-id="${id}"]`)
+  const dragProps = useDragReorder(listRef, (a, b) =>
+    setData((s) => {
+      const list = [...s.workouts]
+      const i = list.findIndex((w) => w.id === a)
+      const j = list.findIndex((w) => w.id === b)
+      ;[list[i], list[j]] = [list[j], list[i]]
+      return { ...s, workouts: list }
+    }),
+  )
 
   const edit = (id: string) => {
     const w = data.workouts.find((x) => x.id === id)
@@ -44,47 +51,6 @@ export default function ManageWorkouts({ data, setData, onBack }: Props) {
     }))
   const createExtra = () =>
     setData((d) => ({ ...d, draft: { id: uid(), name: '', date: today(), entries: [], extra: true } }))
-
-  const onPointerDown = (e: React.PointerEvent, id: string) => {
-    e.currentTarget.setPointerCapture(e.pointerId)
-    drag.current = { id, startY: e.clientY }
-    rowOf(id)?.classList.add('dragging')
-  }
-
-  const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current
-    if (!d) return
-    const row = rowOf(d.id)
-    if (!row) return
-    const dy = e.clientY - d.startY
-    // Passou da metade do vizinho (na mesma seção): troca de lugar com ele.
-    const neighbor = dy > 0 ? row.nextElementSibling : row.previousElementSibling
-    if (neighbor instanceof HTMLElement && neighbor.dataset.id && Math.abs(dy) > neighbor.offsetHeight / 2) {
-      const otherId = neighbor.dataset.id
-      d.startY += (dy > 0 ? 1 : -1) * neighbor.offsetHeight
-      setData((s) => {
-        const list = [...s.workouts]
-        const a = list.findIndex((w) => w.id === d.id)
-        const b = list.findIndex((w) => w.id === otherId)
-        ;[list[a], list[b]] = [list[b], list[a]]
-        return { ...s, workouts: list }
-      })
-      row.style.transform = `translateY(${e.clientY - d.startY}px)`
-      return
-    }
-    row.style.transform = `translateY(${dy}px)`
-  }
-
-  const onPointerUp = () => {
-    const d = drag.current
-    if (!d) return
-    const row = rowOf(d.id)
-    if (row) {
-      row.style.transform = ''
-      row.classList.remove('dragging')
-    }
-    drag.current = null
-  }
 
   return (
     <section className="screen">
@@ -122,14 +88,7 @@ export default function ManageWorkouts({ data, setData, onBack }: Props) {
                       data-id={w.id}
                       className={`workout-card manage-row${w.inactive ? ' inactive' : ''}`}
                     >
-                      <span
-                        className="drag-handle"
-                        aria-label="Arrastar para mudar a ordem"
-                        onPointerDown={(e) => onPointerDown(e, w.id)}
-                        onPointerMove={onPointerMove}
-                        onPointerUp={onPointerUp}
-                        onPointerCancel={onPointerUp}
-                      >
+                      <span className="drag-handle" aria-label="Arrastar para mudar a ordem" {...dragProps(w.id)}>
                         <GripIcon />
                       </span>
                       <button className="manage-name" onClick={() => edit(w.id)}>

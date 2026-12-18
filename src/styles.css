@@ -287,6 +287,10 @@ form.row { align-items: flex-end; }
 
 .exercise-list { list-style: none; gap: 8px; }
 .input-wrap { position: relative; }
+.exercise-row { display: flex; align-items: center; position: relative; background: var(--surface); }
+.exercise-row .input-wrap { flex: 1; min-width: 0; }
+.exercise-row.dragging { z-index: 1; box-shadow: 0 8px 24px #000a; border-radius: 10px; }
+.drag-handle.exercise-handle { width: 36px; margin-left: -8px; }
 .input-wrap .input { padding-right: 44px; }
 .icon-btn.inside { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); }
 .btn.block-sm { width: 100%; font-size: 22px; font-weight: 500; }
