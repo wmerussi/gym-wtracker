@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 
 /** Distância da borda da tela (px) em que o arraste começa a rolar a página. */
 const EDGE = 80
@@ -29,7 +30,9 @@ export function useDragReorder(listRef: React.RefObject<HTMLElement | null>, swa
     if (neighbor instanceof HTMLElement && neighbor.dataset.id && Math.abs(dy) > neighbor.offsetHeight / 2) {
       const gap = parseFloat(getComputedStyle(row.parentElement!).rowGap) || 0
       d.startY += (dy > 0 ? 1 : -1) * (neighbor.offsetHeight + gap)
-      swapRef.current(d.id, neighbor.dataset.id)
+      // Aplica a troca já, para calcular a posição com a lista nova (senão o item treme por um quadro).
+      const other = neighbor.dataset.id
+      flushSync(() => swapRef.current(d.id, other))
     }
     // Não deixa o item sair da lista (senão a página cresce e a rolagem não para).
     const items = [...row.parentElement!.children].filter((el) => el instanceof HTMLElement && el.dataset.id)
